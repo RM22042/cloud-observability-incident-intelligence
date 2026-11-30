@@ -1,17 +1,18 @@
+
+import os
+from dotenv import load_dotenv
 from sqlalchemy import create_engine
 
-DATABASE_URL = (
-    "postgresql+psycopg://postgres:4336@localhost:5432/cloud_observability_db"
+load_dotenv()
+
+DATABASE_URL = os.getenv("DATABASE_URL")
+
+if not DATABASE_URL:
+    raise ValueError("DATABASE_URL is not configured!")
+
+engine = create_engine(
+    DATABASE_URL,
+    pool_pre_ping=True
 )
 
-engine = create_engine(DATABASE_URL)
-
 print("Database engine created successfully!")
-
-from sqlalchemy import text
-
-with engine.connect() as connection:
-    result = connection.execute(
-        text("SELECT current_database();")
-    )
-    print("Connected to database:", result.scalar())

@@ -4,6 +4,7 @@
 venv/
 __pycache__/
 *.py[cod]
+cloud_observability_backup.backup
 
 # Secrets and environment variables
 .env

@@ -1,7 +1,7 @@
 
 import json
-import ollama
 
+from src.ai.cloudflare_llm import generate_answer
 from src.ai.fetch_latest_incident import fetch_latest_incident
 from src.ai.hybrid_retriever import retrieve_similar_incidents
 
@@ -43,7 +43,6 @@ def run_rag_analysis(user_question: str):
     retrieved_context = []
 
     for index, incident in enumerate(results, start=1):
-
         retrieved_context.append({
             "reference": f"HIST{index:03d}",
             "incident_hour": str(incident["incident_hour"]),
@@ -87,33 +86,14 @@ INSTRUCTIONS:
 9. If evidence is insufficient, explicitly state that.
 10. Recommend further investigation when appropriate.
 11. Answer the actual question rather than generating an unrelated report.
-
 """
 
-    print("\nSending question and incident evidence to Gemma...")
+    print("\nSending question and incident evidence to Cloudflare AI...")
 
-    response = ollama.chat(
-        model="gemma4:e2b",
-        messages=[
-            {
-                "role": "user",
-                "content": prompt
-            }
-        ],
-        options={
-            "num_ctx": 8192,
-            "num_predict": 3500,
-            "temperature": 0.2
-        }
-    )
-
-    if response.get("done_reason") == "length":
-        raise RuntimeError("Gemma response was truncated.")
-
-    explanation = response["message"]["content"]
+    explanation = generate_answer(prompt)
 
     if not explanation.strip():
-        raise RuntimeError("Gemma returned an empty response.")
+        raise RuntimeError("Cloudflare AI returned an empty response.")
 
     return explanation
 
