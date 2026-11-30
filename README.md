@@ -76,6 +76,10 @@ The dashboard includes:
 - Candidate incident windows
 - AI incident analysis context
 
+## Power BI Dashboard
+
+![Power BI Dashboard](screenshot/powerbi_dashboard.png)
+
 ## Dataset
 
 **Source:** Microsoft Cloud Monitoring Dataset
